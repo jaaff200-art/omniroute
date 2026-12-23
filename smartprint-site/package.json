@@ -1,0 +1,13 @@
+{
+  "name": "smartprint-najaf",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "jsdom": "25.0.1",
+    "sharp": "0.34.5"
+  }
+}
