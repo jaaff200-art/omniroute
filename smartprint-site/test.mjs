@@ -9,6 +9,7 @@ const exists = (u) => { const p = path.join(OUT, decodeURIComponent(u.split(/[?#
 for (const f of pages) {
   const n = '/' + path.relative(OUT, f), doc = new JSDOM(fs.readFileSync(f, 'utf8')).window.document, fail = (m) => bad.push(n + ': ' + m);
   if (doc.querySelectorAll('h1').length !== 1) fail('h1 count is ' + doc.querySelectorAll('h1').length);
+  if (doc.querySelectorAll('head title').length !== 1) fail('page must have one title');
   const t = doc.title, d = doc.querySelector('meta[name=description]')?.content || '';
   if (n !== '/404.html') { if (titles.has(t)) fail('same title as ' + titles.get(t)); titles.set(t, n); if (descs.has(d)) fail('same description as ' + descs.get(d)); descs.set(d, n); }
   if (d.length < 40) fail('short description');

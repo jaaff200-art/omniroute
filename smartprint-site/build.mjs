@@ -110,7 +110,8 @@ function render(url) {
   const w = dom.window; w.PRERENDER = true; w.scrollTo = () => {}; w.matchMedia = () => ({ matches: false });
   w.eval(dataJs); w.eval(mainJs);
   if (errors.length) throw errors[0];
-  w.document.querySelectorAll('.reveal').forEach((e) => { if (e.parentNode.id === 'view') e.classList.remove('reveal'); });
+  w.document.querySelectorAll('.reveal').forEach((e) => { if (e.parentNode.id === 'view') e.removeAttribute('class'); });
+  w.document.head.querySelectorAll('title').forEach((t) => t.remove()); // العنوان ينكتب مرة وحدة من head()
   return dom.serialize();
 }
 const finish = (html, p, nf) => html.replace('<!--HEAD-->', () => head(p, nf)).replace('</body>', () => `<script src="/js/data.js?v=${V.data}" defer></script>\n<script src="/js/main.js?v=${V.main}" defer></script>\n</body>`);
